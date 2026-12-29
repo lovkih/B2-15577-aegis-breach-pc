@@ -1,0 +1,17 @@
+{
+  "name": "aegis-breach-verification",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20.11.0 <21.0.0 || >=22.0.0"
+  },
+  "scripts": {
+    "e2e": "node e2e_playtest.mjs --serve --runs 2",
+    "balance": "node balance_sim.mjs",
+    "verify": "node verify.mjs"
+  },
+  "dependencies": {
+    "playwright": "1.66.1"
+  }
+}

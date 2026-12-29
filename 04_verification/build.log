@@ -1,0 +1,48 @@
+Environment: Node 26.14.0 | npm 11.21.3 | Platform win32 x64
+
+--- Starter Template Typecheck & Build ---
+
+> aegis-breach-starter@1.0.0 typecheck
+> tsc --noEmit
+
+> aegis-breach-starter@1.0.0 build
+> vite build
+
+vite v6.4.6 building for production...
+transforming...
+✓ 1433 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                1.99 kB │ gzip:   1.10 kB
+dist/assets/index-BbXFyKma.js                  4.53 kB │ gzip:   2.09 kB
+dist/assets/playcanvas-vendor-TkY4HiWy.js  2,125.68 kB │ gzip: 550.63 kB
+✓ built in 2.16s
+
+Anti-shell exit code: 1 (expected 1)
+> aegis-breach-starter@1.0.0 test:anti-shell
+> node test/anti_shell.test.mjs
+
+[ANTI-SHELL] Expected starter incompleteness detected (4/4 core features unimplemented):
+  - MISSING: Shield Wall destruction logic
+  - MISSING: Fuel Barrel chain detonation
+  - MISSING: Sniper 0.9s laser telegraph + LOS
+  - MISSING: Dual-phase Boss transition
+
+--- Reference Solution Typecheck & Build ---
+
+> aegis-breach-reference@1.0.0 typecheck
+> tsc --noEmit
+
+> aegis-breach-reference@1.0.0 build
+> vite build
+
+vite v6.4.6 building for production...
+transforming...
+✓ 1439 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                7.19 kB │ gzip:   2.58 kB
+dist/assets/index-_YO0Bc2i.css                 8.56 kB │ gzip:   2.43 kB
+dist/assets/index-cFARSJHL.js                 65.29 kB │ gzip:  20.15 kB
+dist/assets/playcanvas-vendor-GYJPUf-O.js  2,125.71 kB │ gzip: 550.64 kB
+✓ built in 2.29s

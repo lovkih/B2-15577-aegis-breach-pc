@@ -1,0 +1,561 @@
+:root {
+  /* Apple Human Interface Guidelines (Dark Mode) Semantic Palette */
+  --apple-bg: #0c0e13;
+  --apple-material: rgba(24, 27, 34, 0.72);
+  --apple-material-elevated: rgba(28, 32, 42, 0.84);
+  --apple-hairline: rgba(255, 255, 255, 0.14);
+  --apple-hairline-strong: rgba(255, 255, 255, 0.24);
+  --apple-label: #f5f5f7;
+  --apple-secondary: rgba(235, 235, 245, 0.68);
+  --apple-green: #30d158;
+  --apple-blue: #0a84ff;
+  --apple-teal: #64d2ff;
+  --apple-orange: #ff9f0a;
+  --apple-red: #ff453a;
+  --apple-yellow: #ffd60a;
+  --font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'PingFang SC', 'Helvetica Neue', system-ui, sans-serif;
+  --font-mono: 'SF Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--apple-bg);
+  color: var(--apple-label);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+}
+
+#game-canvas {
+  display: block;
+  width: 100vw;
+  height: 100vh;
+  cursor: crosshair;
+}
+
+#world-bars {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 4;
+}
+
+.world-bar {
+  position: absolute;
+  width: 48px;
+  height: 5px;
+  background: rgba(12, 14, 19, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 999px;
+  overflow: hidden;
+  transform: translate(-50%, -50%);
+}
+
+.world-bar-fill {
+  height: 100%;
+  width: 100%;
+  background: var(--apple-red);
+  transition: width 70ms linear;
+}
+
+.world-bar-shield .world-bar-fill {
+  background: var(--apple-teal);
+}
+
+.world-bar-heavy .world-bar-fill {
+  background: var(--apple-orange);
+}
+
+#hit-vignette {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 5;
+  opacity: 0;
+  background: radial-gradient(circle, transparent 54%, rgba(255, 69, 58, 0.46) 100%);
+  transition: opacity 110ms ease-out;
+}
+
+#hit-vignette.flash {
+  opacity: 1;
+}
+
+#hud-root {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.hud-hidden,
+.hidden {
+  display: none !important;
+}
+
+/* Apple HIG Vibrancy Glass Panel */
+.hud-panel {
+  position: fixed;
+  background: var(--apple-material);
+  border: 1px solid var(--apple-hairline);
+  border-radius: 14px;
+  padding: 12px 14px;
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+#hud-top-left {
+  top: 14px;
+  left: 14px;
+  width: 248px;
+}
+
+#hud-top-right {
+  top: 14px;
+  right: 14px;
+  width: 260px;
+}
+
+#hud-boss-bar {
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(352px, 34vw);
+  border-color: rgba(255, 69, 58, 0.55);
+  padding: 10px 14px;
+}
+
+.boss-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  margin-bottom: 6px;
+  color: var(--apple-label);
+}
+
+.phase-tag {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(255, 159, 10, 0.2);
+  border: 1px solid rgba(255, 159, 10, 0.55);
+  color: var(--apple-yellow);
+}
+
+.phase-tag.phase-2 {
+  background: rgba(255, 69, 58, 0.25);
+  border-color: rgba(255, 69, 58, 0.72);
+  color: #ffb4ae;
+}
+
+.hud-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  margin-bottom: 5px;
+}
+
+.hud-row-tight {
+  margin-top: 8px;
+}
+
+.hud-label {
+  color: var(--apple-secondary);
+  font-weight: 500;
+  letter-spacing: 0.03em;
+}
+
+.hud-val {
+  color: var(--apple-label);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  font-family: var(--font-mono);
+}
+
+.crit-badge {
+  color: #fff;
+  background: var(--apple-red);
+  font-size: 10px;
+  font-weight: 600;
+  padding: 1px 7px;
+  border-radius: 999px;
+}
+
+.bar-track {
+  width: 100%;
+  height: 8px;
+  background: rgba(255, 255, 255, 0.11);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.bar-track-sm {
+  height: 6px;
+}
+
+.bar-track-xs {
+  height: 4px;
+  margin-top: 8px;
+}
+
+.bar-track-boss {
+  height: 10px;
+}
+
+.bar-fill {
+  height: 100%;
+  width: 100%;
+  border-radius: 999px;
+  transition: width 80ms cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
+.bar-hp {
+  background: linear-gradient(90deg, #28cd41, var(--apple-green));
+}
+
+.bar-hp.low {
+  background: linear-gradient(90deg, #ff3b30, var(--apple-red));
+}
+
+.bar-stamina {
+  background: linear-gradient(90deg, var(--apple-blue), var(--apple-teal));
+}
+
+.bar-ammo {
+  background: linear-gradient(90deg, var(--apple-orange), var(--apple-yellow));
+}
+
+.bar-heat {
+  background: linear-gradient(90deg, var(--apple-orange), var(--apple-red));
+}
+
+.bar-combo {
+  background: linear-gradient(90deg, var(--apple-yellow), var(--apple-orange));
+}
+
+.bar-boss-p1 {
+  background: linear-gradient(90deg, var(--apple-orange), var(--apple-yellow));
+}
+
+.bar-boss-p2 {
+  background: linear-gradient(90deg, #d70015, var(--apple-red));
+}
+
+.sector-title {
+  color: var(--apple-label);
+  font-weight: 600;
+  font-size: 12px;
+  letter-spacing: 0.02em;
+}
+
+.hud-actions {
+  display: flex;
+  gap: 6px;
+  pointer-events: auto;
+}
+
+.mini-btn {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--apple-label);
+  border: 1px solid var(--apple-hairline);
+  border-radius: 999px;
+  padding: 3px 9px;
+  font-size: 10px;
+  font-weight: 600;
+  font-family: var(--font-sans);
+  cursor: pointer;
+  transition: background 140ms ease, border-color 140ms ease;
+}
+
+.mini-btn:hover {
+  background: rgba(255, 255, 255, 0.18);
+  border-color: var(--apple-hairline-strong);
+}
+
+.hud-metrics {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  margin-top: 8px;
+  font-variant-numeric: tabular-nums;
+}
+
+.metric-k {
+  color: var(--apple-secondary);
+  font-size: 10px;
+  margin-right: 4px;
+}
+
+/* Segmented-Control inspired Weapon Dock */
+.weapon-bar {
+  position: fixed;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 6px;
+  padding: 5px;
+  background: var(--apple-material);
+  border: 1px solid var(--apple-hairline);
+  border-radius: 16px;
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+  pointer-events: auto;
+}
+
+.weapon-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 112px;
+  padding: 6px 12px;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 11px;
+  color: var(--apple-secondary);
+  font-family: var(--font-sans);
+  cursor: pointer;
+  transition: background 150ms ease, color 150ms ease, border-color 150ms ease;
+}
+
+.weapon-btn:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--apple-label);
+}
+
+.weapon-btn.active {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(255, 255, 255, 0.26);
+  color: var(--apple-label);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.24);
+}
+
+.w-key {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--apple-teal);
+  font-weight: 600;
+}
+
+.w-name {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.w-sub {
+  font-size: 10px;
+  color: var(--apple-secondary);
+}
+
+button:focus-visible {
+  outline: 2px solid var(--apple-blue);
+  outline-offset: 2px;
+}
+
+/* Apple HIG Modal Sheet */
+.overlay-card {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(6, 8, 12, 0.56);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  z-index: 20;
+  padding: 20px;
+}
+
+.card-panel {
+  width: min(468px, 92vw);
+  background: var(--apple-material-elevated);
+  border: 1px solid var(--apple-hairline-strong);
+  border-radius: 20px;
+  padding: 28px 30px;
+  text-align: center;
+  box-shadow: 0 28px 64px rgba(0, 0, 0, 0.58), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.card-panel-wide {
+  width: min(616px, 94vw);
+}
+
+.badge-tag {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--apple-teal);
+  background: rgba(100, 210, 255, 0.14);
+  border: 1px solid rgba(100, 210, 255, 0.34);
+  padding: 4px 12px;
+  border-radius: 999px;
+  margin-bottom: 14px;
+}
+
+h1 {
+  font-size: 34px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--apple-label);
+  margin-bottom: 8px;
+}
+
+h2 {
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--apple-label);
+  margin-bottom: 8px;
+}
+
+.subtitle {
+  font-size: 13px;
+  color: var(--apple-secondary);
+  line-height: 1.55;
+  margin-bottom: 18px;
+}
+
+.controls-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px 14px;
+  text-align: left;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--apple-hairline);
+  border-radius: 12px;
+  padding: 14px 16px;
+  font-size: 12px;
+  color: var(--apple-secondary);
+  margin-bottom: 22px;
+}
+
+.controls-grid strong {
+  color: var(--apple-label);
+  font-family: var(--font-mono);
+  font-weight: 600;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 22px;
+}
+
+.stat-box {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--apple-hairline);
+  border-radius: 12px;
+  padding: 10px 8px;
+}
+
+.stat-box span {
+  display: block;
+  font-size: 10px;
+  color: var(--apple-secondary);
+  margin-bottom: 3px;
+}
+
+.stat-box strong {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 15px;
+  color: var(--apple-label);
+}
+
+.btn-row {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.primary-btn,
+.secondary-btn {
+  padding: 11px 24px;
+  border-radius: 999px;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  border: none;
+  transition: transform 120ms ease, background 150ms ease, opacity 150ms ease;
+}
+
+.primary-btn {
+  background: var(--apple-blue);
+  color: #ffffff;
+  box-shadow: 0 6px 18px rgba(10, 132, 255, 0.36);
+}
+
+.primary-btn:hover {
+  background: #3399ff;
+}
+
+.primary-btn:active,
+.secondary-btn:active {
+  transform: scale(0.98);
+}
+
+.secondary-btn {
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--apple-label);
+  border: 1px solid var(--apple-hairline);
+}
+
+.secondary-btn:hover {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+@media (max-width: 860px) {
+  #hud-top-left {
+    width: 210px;
+    padding: 9px 10px;
+  }
+  #hud-top-right {
+    width: 214px;
+    padding: 9px 10px;
+  }
+  #hud-boss-bar {
+    width: 296px;
+    padding: 8px 10px;
+  }
+  .boss-header {
+    font-size: 11px;
+    gap: 6px;
+  }
+  .phase-tag {
+    font-size: 9px;
+    padding: 2px 6px;
+  }
+  .weapon-btn {
+    min-width: 92px;
+    padding: 5px 8px;
+  }
+}

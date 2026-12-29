@@ -1,0 +1,195 @@
+{
+  "schemaVersion": "1.0.0",
+  "gameId": "aegis-breach",
+  "title": "Aegis Breach — 20-Item Binary Evaluation Rubric (100 Points)",
+  "scoringRule": "Every item is strictly binary (pass = full weight, fail = 0). Total weight = 100.",
+  "antiShellGuard": "Running `npm --prefix 02_starter_and_assets/starter_template run test:anti-shell` MUST exit 1 on the raw starter template so unimplemented shells cannot score.",
+  "dimensions": [
+    { "id": "VIS", "name": "Visual Clarity & Apple HIG UI", "weight": 25 },
+    { "id": "FUN", "name": "Hard Gameplay Mechanics & Loops", "weight": 45 },
+    { "id": "QNT", "name": "Quantitative Determinism & Automation", "weight": 22 },
+    { "id": "CMP", "name": "Compliance, Licensing & Reproducibility", "weight": 8 }
+  ],
+  "items": [
+    {
+      "id": "VIS-01",
+      "dimension": "VIS",
+      "weight": 5,
+      "type": "automated",
+      "specRef": "Section 3.3",
+      "criterion": "Three viewports (1280x720, 1024x768, 800x600) exhibit zero horizontal/vertical scrollbar overflow and zero HUD bounding-box overlap.",
+      "passCondition": "E2E-02 and E2E-09 pass on all 3 viewports (including active #hud-boss-bar single-line check) with overflowX=false, overflowY=false, overlap=false."
+    },
+    {
+      "id": "VIS-02",
+      "dimension": "VIS",
+      "weight": 5,
+      "type": "automated+visual",
+      "specRef": "Section 3.1",
+      "criterion": "PlayCanvas WebGL renders a rich industrial 3D arena with soft directional shadows, grid floor, walls, covers, and dynamic motion.",
+      "passCondition": "E2E-03 passes with quantizedColorCount >= 10 and frameDiffPct > 1.0%."
+    },
+    {
+      "id": "VIS-03",
+      "dimension": "VIS",
+      "weight": 5,
+      "type": "visual",
+      "specRef": "Section 1.2 & 3.1",
+      "criterion": "Concrete pillars, cyan translucent shield walls (120 HP), and red/yellow hazard fuel barrels are visually distinct; explosions and railgun beams have 0px canvas edge overflow.",
+      "passCondition": "03_barrel_chain_shield.png (orangeBlastPx >= 3000) and 05_boss_phase2.png both pass with edgeCyanOverflowPx === 0."
+    },
+    {
+      "id": "VIS-04",
+      "dimension": "VIS",
+      "weight": 5,
+      "type": "visual",
+      "specRef": "Section 2.1 & 2.2",
+      "criterion": "All 4 enemy classes (flanker, sniper with red laser telegraph, sapper with fuse ring, heavy with frontal shield) and Dual-Phase Boss (amber Phase 1 -> crimson Phase 2 overdrive ring) are unmistakable.",
+      "passCondition": "E2E-08 (heavyCount>=1, sniperCount>=1, sniperTelegraphActive, purpleSniperPx>=20, redLaserArenaPx>=10, hudClearancePx>0) and E2E-09 (05_boss_phase2.png crimsonBossPx>=50) pass."
+    },
+    {
+      "id": "VIS-05",
+      "dimension": "VIS",
+      "weight": 5,
+      "type": "visual",
+      "specRef": "Section 3.3",
+      "criterion": "All 5 UI states (title, playing, paused, victory, gameover) follow clean glassmorphism typography, tabular-nums, and zero text overlap.",
+      "passCondition": "01_title.png, 06_gameover_result.png, and 07_victory_result.png visually verified."
+    },
+    {
+      "id": "FUN-01",
+      "dimension": "FUN",
+      "weight": 5,
+      "type": "automated",
+      "specRef": "Section 1.1 & 1.3",
+      "criterion": "8-way normalized movement preserves exact moveSpeed (8.4 u/s) and never clips through arena walls or concrete pillars.",
+      "passCondition": "Unit tests #04, #05 and E2E-04 pass."
+    },
+    {
+      "id": "FUN-02",
+      "dimension": "FUN",
+      "weight": 5,
+      "type": "automated",
+      "specRef": "Section 1.3",
+      "criterion": "Swept segment collision guarantees 100% point-blank hit without tunneling through concrete pillars or intact shield walls; stationary mouse never flips aim when strafing.",
+      "passCondition": "Unit tests #06, #07 and E2E-04 pass."
+    },
+    {
+      "id": "FUN-03",
+      "dimension": "FUN",
+      "weight": 5,
+      "type": "automated",
+      "specRef": "Section 1.2",
+      "criterion": "Shield walls start at 120 HP, take damage, shatter at 0 HP, and immediately open movement paths and line of sight.",
+      "passCondition": "Unit test #08 and E2E-07 pass (shieldWallsBroken >= 1)."
+    },
+    {
+      "id": "FUN-04",
+      "dimension": "FUN",
+      "weight": 5,
+      "type": "automated",
+      "specRef": "Section 1.2",
+      "criterion": "Fuel barrels detonate with 4.5u radius dealing 115 armor-piercing enemy damage and chaining to neighbor barrels within 4.5u after 0.14s.",
+      "passCondition": "Unit test #09 and E2E-07 pass (barrelsDetonated >= 2, chainDetonations >= 1)."
+    },
+    {
+      "id": "FUN-05",
+      "dimension": "FUN",
+      "weight": 5,
+      "type": "automated",
+      "specRef": "Section 1.3",
+      "criterion": "Weapon resource loops work accurately: Carbine 24-rd mag & reload, Plasma 0-100 heat/overheat lock & 1.8u splash, Railgun 5-rd mag/2-target pierce/1.5x shield damage, plus 1-3/Q/E switching & button blur.",
+      "passCondition": "Unit tests #10, #11, #12, #14, #26 and E2E-05 pass."
+    },
+    {
+      "id": "FUN-06",
+      "dimension": "FUN",
+      "weight": 5,
+      "type": "automated",
+      "specRef": "Section 1.3",
+      "criterion": "Tactical roll consumes 40 stamina, grants 0.26s full invulnerability, and regenerates stamina passively; P/Esc pauses simulation cleanly.",
+      "passCondition": "Unit tests #13, #22 and E2E-05, E2E-06 pass."
+    },
+    {
+      "id": "FUN-07",
+      "dimension": "FUN",
+      "weight": 5,
+      "type": "automated",
+      "specRef": "Section 2.1",
+      "criterion": "All 4 enemy AI behaviors function as specified: flanker tangential cover steering, sniper 0.90s telegraph interrupted by LOS cover, sapper fuse detonation, heavy 75% front damage reduction & +22 HP medkit drop (never wasted at full HP).",
+      "passCondition": "Unit tests #15, #16, #17, #18, #19, #20, #27 pass."
+    },
+    {
+      "id": "FUN-08",
+      "dimension": "FUN",
+      "weight": 5,
+      "type": "automated",
+      "specRef": "Section 2.2",
+      "criterion": "Sector 3 Boss (WARDEN-IX, 640 HP) transitions to Phase 2 at <= 50% HP, emits 6.5u shockwave, summons 2 sapper reinforcements, and escalates volley/speed.",
+      "passCondition": "Unit test #21 and E2E-09 pass (bossPhase2Triggered === true)."
+    },
+    {
+      "id": "FUN-09",
+      "dimension": "FUN",
+      "weight": 5,
+      "type": "automated",
+      "specRef": "Section 2.2 & 3.3",
+      "criterion": "Both Victory (all 3 sectors cleared) and Gameover (HP 0 after real combat) complete cleanly and reset all entities, covers, score, and kills on restart.",
+      "passCondition": "Unit test #25 and E2E-10, E2E-11 pass."
+    },
+    {
+      "id": "QNT-01",
+      "dimension": "QNT",
+      "weight": 6,
+      "type": "automated",
+      "specRef": "Section 1.1 & 3.3",
+      "criterion": "Fixed-step simulation is bit-identical for same seed/inputs over 600 steps, config matches tactical_config.json 100%, and window.__GAME_STATE__ is deeply frozen.",
+      "passCondition": "Unit tests #01, #02, #03 and E2E-01 pass."
+    },
+    {
+      "id": "QNT-02",
+      "dimension": "QNT",
+      "weight": 6,
+      "type": "automated",
+      "specRef": "Section 2.3",
+      "criterion": "Hard difficulty balance verified with zero cheats: 10-seed & 20-seed skilled win rate inside [60%, 85%], standstill & stationary-fire baselines 0%, no-roll <= 20%.",
+      "passCondition": "Unit tests #28, #29, #30 and balance_sim.mjs exit 0 (5/5 checks pass)."
+    },
+    {
+      "id": "QNT-03",
+      "dimension": "QNT",
+      "weight": 5,
+      "type": "automated",
+      "specRef": "Section 3.1",
+      "criterion": "Both starter_template and reference_solution pass tsc --noEmit and vite build with 0 errors and 0 chunk warnings; starter anti-shell guard exits 1 as expected.",
+      "passCondition": "build.log records exit 0 for both builds and exit 1 for test:anti-shell."
+    },
+    {
+      "id": "QNT-04",
+      "dimension": "QNT",
+      "weight": 5,
+      "type": "automated",
+      "specRef": "Section 3.1 & 3.2",
+      "criterion": "Playwright managed Chromium (SwiftShader) completes 2 consecutive runs with 13/13 checks PASS, zero console.error, zero pageerror, and zero failed requests.",
+      "passCondition": "e2e_report.json shows runsPassed === 2, allPassed === true, consoleErrors=[], pageErrors=[]."
+    },
+    {
+      "id": "CMP-01",
+      "dimension": "CMP",
+      "weight": 4,
+      "type": "audit",
+      "specRef": "Compliance",
+      "criterion": "LICENSE (MIT + CC0 1.0 AI training/adaptation grant) and ASSETS_LICENSE.md (locked versions + transitive permissive license summary) are complete with zero credentials or real user data.",
+      "passCondition": "Files present, accurate, and clean-scan reports 0 sensitive hits."
+    },
+    {
+      "id": "CMP-02",
+      "dimension": "CMP",
+      "weight": 4,
+      "type": "audit",
+      "specRef": "Reproducibility",
+      "criterion": "One-command `node verify.mjs` succeeds from a clean copy, TRACEABILITY.md maps all requirements, all 3 bonus docs are present, and UNIQUENESS.md matches 100% SHA-256 (0 mismatch).",
+      "passCondition": "Clean-copy verify exits 0, lingering processes = 0, SHA-256 verification 0 mismatch."
+    }
+  ]
+}

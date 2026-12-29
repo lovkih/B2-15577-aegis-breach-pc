@@ -1,0 +1,42 @@
+Environment: Node 26.14.0 | npm 11.21.3 | Platform win32 x64
+
+> aegis-breach-reference@1.0.0 test
+> vitest run
+
+
+ RUN  v2.1.9 <REPO_ROOT>/03_reference_solution
+
+ ✓ src/sim/__tests__/world.test.ts (30 tests) 187ms
+
+ Test Files  1 passed (1)
+      Tests  30 passed (30)
+   Start at  15:21:50
+   Duration  782ms (transform 66ms, setup 0ms, collect 80ms, tests 187ms, environment 0ms, prepare 94ms)
+
+=== AEGIS BREACH HARD-DIFFICULTY BALANCE SIMULATION ===
+  [PASS] 10-seed skilled win rate in [60%, 85%] -> 70.0% (7/10)
+  [PASS] 20-seed skilled win rate in [60%, 85%] -> 70.0% (14/20)
+  [PASS] Standstill baseline win rate === 0% -> 0.0%
+  [PASS] Stationary-fire baseline win rate === 0% -> 0.0%
+  [PASS] No-roll baseline win rate <= 20% (rolls matter) -> 20.0% (2/10)
+  Skilled 20-seed avgWinSec=52.9s, medianWinSec=52.2s, sector1Deaths=0
+    seed=202701 mode=victory  sec= 57.9s sector=3 kills=24 hp=   40 p2=true barrels=6 chains=1
+    seed=202702 mode=victory  sec= 50.8s sector=3 kills=24 hp=   24 p2=true barrels=6 chains=1
+    seed=202703 mode=victory  sec= 63.1s sector=3 kills=24 hp=   30 p2=true barrels=6 chains=1
+    seed=202704 mode=victory  sec= 51.5s sector=3 kills=24 hp=   46 p2=true barrels=5 chains=1
+    seed=202705 mode=victory  sec= 48.2s sector=3 kills=24 hp=   68 p2=true barrels=6 chains=1
+    seed=202706 mode=victory  sec= 50.2s sector=3 kills=24 hp=   68 p2=true barrels=6 chains=1
+    seed=202707 mode=gameover sec= 19.6s sector=2 kills=13 hp=    0 p2=false barrels=6 chains=1
+    seed=202708 mode=victory  sec= 49.2s sector=3 kills=24 hp=   40 p2=true barrels=6 chains=1
+    seed=202709 mode=gameover sec= 47.7s sector=3 kills=22 hp=    0 p2=true barrels=6 chains=1
+    seed=202710 mode=gameover sec= 42.2s sector=3 kills=21 hp=    0 p2=true barrels=6 chains=1
+    seed=202711 mode=victory  sec= 53.6s sector=3 kills=23 hp=   18 p2=true barrels=6 chains=1
+    seed=202712 mode=gameover sec= 45.1s sector=3 kills=21 hp=    0 p2=true barrels=6 chains=1
+    seed=202713 mode=gameover sec= 41.1s sector=3 kills=21 hp=    0 p2=true barrels=6 chains=1
+    seed=202714 mode=victory  sec= 56.9s sector=3 kills=24 hp=   10 p2=true barrels=6 chains=1
+    seed=202715 mode=victory  sec= 52.2s sector=3 kills=24 hp=   48 p2=true barrels=6 chains=1
+    seed=202716 mode=victory  sec=   52s sector=3 kills=24 hp=   84 p2=true barrels=6 chains=1
+    seed=202717 mode=victory  sec= 54.4s sector=3 kills=24 hp=   60 p2=true barrels=6 chains=1
+    seed=202718 mode=victory  sec= 59.6s sector=3 kills=24 hp=   60 p2=true barrels=6 chains=1
+    seed=202719 mode=gameover sec= 42.5s sector=3 kills=23 hp=    0 p2=true barrels=6 chains=1
+    seed=202720 mode=victory  sec= 41.3s sector=3 kills=24 hp=  100 p2=true barrels=6 chains=1

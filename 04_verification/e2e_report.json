@@ -1,0 +1,469 @@
+{
+  "generatedAt": "2026-12-29T07:27:08.703Z",
+  "browser": "Playwright Managed Chromium (SwiftShader)",
+  "runsRequested": 2,
+  "runsPassed": 2,
+  "allPassed": true,
+  "screenshots": [
+    "01_title.png",
+    "02_sector1_combat.png",
+    "03_barrel_chain_shield.png",
+    "04_sector2_heavy_sniper.png",
+    "05_boss_phase2.png",
+    "06_gameover_result.png",
+    "07_victory_result.png"
+  ],
+  "runs": [
+    {
+      "run": 1,
+      "passedCount": 13,
+      "totalCount": 13,
+      "allPassed": true,
+      "checks": [
+        {
+          "id": "E2E-01",
+          "name": "Readonly deepFreeze & locked window.__GAME_STATE__ getter + DOM hooks",
+          "pass": true,
+          "detail": {
+            "frozen": true,
+            "threw": true,
+            "reassignThrew": true,
+            "nonConfigurableGetter": true,
+            "hpUnchanged": true,
+            "missingIds": [],
+            "mode": "title"
+          }
+        },
+        {
+          "id": "E2E-02",
+          "name": "3 viewports (1280x720, 1024x768, 800x600) zero overflow & HUD zero overlap",
+          "pass": true,
+          "detail": [
+            {
+              "width": 1280,
+              "height": 720,
+              "overflowX": false,
+              "overflowY": false,
+              "overlap": false
+            },
+            {
+              "width": 1024,
+              "height": 768,
+              "overflowX": false,
+              "overflowY": false,
+              "overlap": false
+            },
+            {
+              "width": 800,
+              "height": 600,
+              "overflowX": false,
+              "overflowY": false,
+              "overlap": false
+            }
+          ]
+        },
+        {
+          "id": "E2E-03",
+          "name": "WebGL non-blank rendering (>=10 quantized colors) & dynamic frame diff > 1%",
+          "pass": true,
+          "detail": {
+            "titleColors": 46,
+            "combatColors": 117,
+            "frameDiffPct": 40.46
+          }
+        },
+        {
+          "id": "E2E-04",
+          "name": "WASD movement, stationary-mouse stability & real-time camera-ray aiming",
+          "pass": true,
+          "detail": {
+            "movedDist": 6.58,
+            "aimAfterMove": -1.2022,
+            "aimDelta": 1.175
+          }
+        },
+        {
+          "id": "E2E-05",
+          "name": "Weapon switch (1-3/Q/E), button blur, plasma heat, reload R & tactical roll",
+          "pass": true,
+          "detail": {
+            "activeElAfterClick": "",
+            "plasmaHeat": 18.13,
+            "afterEWeapon": "railgun",
+            "reloading": true,
+            "rollStamina": 60
+          }
+        },
+        {
+          "id": "E2E-06",
+          "name": "Pause (P/Esc) freezes simulation clock and resumes without drift",
+          "pass": true,
+          "detail": {
+            "pausedT1": 3.267,
+            "pausedT2": 3.267,
+            "resumedT": 3.317
+          }
+        },
+        {
+          "id": "E2E-07",
+          "name": "Shield wall destruction (120 HP) + fuel barrel 4.5u chain detonation (>=3000px blast & 0px edge overflow)",
+          "pass": true,
+          "detail": {
+            "shieldWallsBroken": 1,
+            "barrelsDetonated": 2,
+            "chainDetonations": 1,
+            "shotWeapon": "railgun",
+            "orangeBlastPx": 8324,
+            "edgeCyanOverflowPx": 0
+          }
+        },
+        {
+          "id": "E2E-08",
+          "name": "Sector 2 Aegis Heavy + Laser Sniper 0.9s telegraph active & HUD clearance verified",
+          "pass": true,
+          "detail": {
+            "capturedS2": true,
+            "heavyCount": 2,
+            "sniperCount": 1,
+            "sniperTelegraphActive": true,
+            "hudClearancePx": 536,
+            "hudOverlap": false,
+            "hudOverflow": false,
+            "purpleSniperPx": 43,
+            "redLaserArenaPx": 1403,
+            "maxSectorReached": 3
+          }
+        },
+        {
+          "id": "E2E-09",
+          "name": "Sector 3 Dual-Phase Boss Phase 2 (<=50% HP), 0px edge overflow & 3-viewport Boss HUD check",
+          "pass": true,
+          "detail": {
+            "capturedBossP2": true,
+            "bossPhase2Triggered": true,
+            "crimsonBossPx": 8264,
+            "edgeCyanOverflowPx": 0,
+            "bossHudChecks": [
+              {
+                "width": 1280,
+                "height": 720,
+                "overflowX": false,
+                "overflowY": false,
+                "overlap": false,
+                "minGapPx": 190,
+                "bossHeaderHeight": 18,
+                "bossSingleLine": true
+              },
+              {
+                "width": 1024,
+                "height": 768,
+                "overflowX": false,
+                "overflowY": false,
+                "overlap": false,
+                "minGapPx": 64,
+                "bossHeaderHeight": 18,
+                "bossSingleLine": true
+              },
+              {
+                "width": 800,
+                "height": 600,
+                "overflowX": false,
+                "overflowY": false,
+                "overlap": false,
+                "minGapPx": 24,
+                "bossHeaderHeight": 16,
+                "bossSingleLine": true
+              }
+            ]
+          }
+        },
+        {
+          "id": "E2E-10",
+          "name": "Full 3-sector Victory loop + clean restart reset",
+          "pass": true,
+          "detail": {
+            "winScore": 8991,
+            "winKills": 24,
+            "winSec": 52.85,
+            "attemptsUsed": 2,
+            "attemptDurationsSec": [
+              52.9,
+              55.5
+            ],
+            "resetClean": true
+          }
+        },
+        {
+          "id": "E2E-11",
+          "name": "Legitimate Gameover (HP 0 with battle stats) + Key R restart reset",
+          "pass": true,
+          "detail": {
+            "gameoverKills": 4,
+            "gameoverScore": 743,
+            "gameoverSec": 8.217,
+            "restartedHp": 100
+          }
+        },
+        {
+          "id": "E2E-12",
+          "name": "Playtest trajectory recorded (>=30 samples) & SwiftShader FPS healthy",
+          "pass": true,
+          "detail": {
+            "samples": 1355,
+            "avgFps": 22.5,
+            "p95FrameMs": 83.4,
+            "framesMeasured": 15
+          }
+        },
+        {
+          "id": "E2E-13",
+          "name": "Zero console.error, zero pageerror, zero failed requests",
+          "pass": true,
+          "detail": {
+            "consoleErrors": [],
+            "pageErrors": [],
+            "failedRequests": []
+          }
+        }
+      ],
+      "metrics": {
+        "performance": {
+          "avgFps": 22.5,
+          "p95FrameMs": 83.4,
+          "framesMeasured": 15
+        }
+      },
+      "trajectorySampleCount": 1355,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "saveScreenshots": false
+    },
+    {
+      "run": 2,
+      "passedCount": 13,
+      "totalCount": 13,
+      "allPassed": true,
+      "checks": [
+        {
+          "id": "E2E-01",
+          "name": "Readonly deepFreeze & locked window.__GAME_STATE__ getter + DOM hooks",
+          "pass": true,
+          "detail": {
+            "frozen": true,
+            "threw": true,
+            "reassignThrew": true,
+            "nonConfigurableGetter": true,
+            "hpUnchanged": true,
+            "missingIds": [],
+            "mode": "title"
+          }
+        },
+        {
+          "id": "E2E-02",
+          "name": "3 viewports (1280x720, 1024x768, 800x600) zero overflow & HUD zero overlap",
+          "pass": true,
+          "detail": [
+            {
+              "width": 1280,
+              "height": 720,
+              "overflowX": false,
+              "overflowY": false,
+              "overlap": false
+            },
+            {
+              "width": 1024,
+              "height": 768,
+              "overflowX": false,
+              "overflowY": false,
+              "overlap": false
+            },
+            {
+              "width": 800,
+              "height": 600,
+              "overflowX": false,
+              "overflowY": false,
+              "overlap": false
+            }
+          ]
+        },
+        {
+          "id": "E2E-03",
+          "name": "WebGL non-blank rendering (>=10 quantized colors) & dynamic frame diff > 1%",
+          "pass": true,
+          "detail": {
+            "titleColors": 46,
+            "combatColors": 123,
+            "frameDiffPct": 39.54
+          }
+        },
+        {
+          "id": "E2E-04",
+          "name": "WASD movement, stationary-mouse stability & real-time camera-ray aiming",
+          "pass": true,
+          "detail": {
+            "movedDist": 6.02,
+            "aimAfterMove": -1.2387,
+            "aimDelta": 1.196
+          }
+        },
+        {
+          "id": "E2E-05",
+          "name": "Weapon switch (1-3/Q/E), button blur, plasma heat, reload R & tactical roll",
+          "pass": true,
+          "detail": {
+            "activeElAfterClick": "",
+            "plasmaHeat": 18.57,
+            "afterEWeapon": "railgun",
+            "reloading": true,
+            "rollStamina": 60
+          }
+        },
+        {
+          "id": "E2E-06",
+          "name": "Pause (P/Esc) freezes simulation clock and resumes without drift",
+          "pass": true,
+          "detail": {
+            "pausedT1": 3.267,
+            "pausedT2": 3.267,
+            "resumedT": 3.317
+          }
+        },
+        {
+          "id": "E2E-07",
+          "name": "Shield wall destruction (120 HP) + fuel barrel 4.5u chain detonation (>=3000px blast & 0px edge overflow)",
+          "pass": true,
+          "detail": {
+            "shieldWallsBroken": 1,
+            "barrelsDetonated": 2,
+            "chainDetonations": 1,
+            "shotWeapon": "railgun",
+            "orangeBlastPx": 8012,
+            "edgeCyanOverflowPx": 0
+          }
+        },
+        {
+          "id": "E2E-08",
+          "name": "Sector 2 Aegis Heavy + Laser Sniper 0.9s telegraph active & HUD clearance verified",
+          "pass": true,
+          "detail": {
+            "capturedS2": true,
+            "heavyCount": 2,
+            "sniperCount": 1,
+            "sniperTelegraphActive": true,
+            "hudClearancePx": 536,
+            "hudOverlap": false,
+            "hudOverflow": false,
+            "purpleSniperPx": 373,
+            "redLaserArenaPx": 1333,
+            "maxSectorReached": 3
+          }
+        },
+        {
+          "id": "E2E-09",
+          "name": "Sector 3 Dual-Phase Boss Phase 2 (<=50% HP), 0px edge overflow & 3-viewport Boss HUD check",
+          "pass": true,
+          "detail": {
+            "capturedBossP2": true,
+            "bossPhase2Triggered": true,
+            "crimsonBossPx": 14808,
+            "edgeCyanOverflowPx": 0,
+            "bossHudChecks": [
+              {
+                "width": 1280,
+                "height": 720,
+                "overflowX": false,
+                "overflowY": false,
+                "overlap": false,
+                "minGapPx": 190,
+                "bossHeaderHeight": 18,
+                "bossSingleLine": true
+              },
+              {
+                "width": 1024,
+                "height": 768,
+                "overflowX": false,
+                "overflowY": false,
+                "overlap": false,
+                "minGapPx": 64,
+                "bossHeaderHeight": 18,
+                "bossSingleLine": true
+              },
+              {
+                "width": 800,
+                "height": 600,
+                "overflowX": false,
+                "overflowY": false,
+                "overlap": false,
+                "minGapPx": 24,
+                "bossHeaderHeight": 16,
+                "bossSingleLine": true
+              }
+            ]
+          }
+        },
+        {
+          "id": "E2E-10",
+          "name": "Full 3-sector Victory loop + clean restart reset",
+          "pass": true,
+          "detail": {
+            "winScore": 9147,
+            "winKills": 24,
+            "winSec": 45.667,
+            "attemptsUsed": 3,
+            "attemptDurationsSec": [
+              56.6,
+              57.9,
+              48.7
+            ],
+            "resetClean": true
+          }
+        },
+        {
+          "id": "E2E-11",
+          "name": "Legitimate Gameover (HP 0 with battle stats) + Key R restart reset",
+          "pass": true,
+          "detail": {
+            "gameoverKills": 3,
+            "gameoverScore": 518,
+            "gameoverSec": 10.75,
+            "restartedHp": 100
+          }
+        },
+        {
+          "id": "E2E-12",
+          "name": "Playtest trajectory recorded (>=30 samples) & SwiftShader FPS healthy",
+          "pass": true,
+          "detail": {
+            "samples": 1995,
+            "avgFps": 20,
+            "p95FrameMs": 66.8,
+            "framesMeasured": 15
+          }
+        },
+        {
+          "id": "E2E-13",
+          "name": "Zero console.error, zero pageerror, zero failed requests",
+          "pass": true,
+          "detail": {
+            "consoleErrors": [],
+            "pageErrors": [],
+            "failedRequests": []
+          }
+        }
+      ],
+      "metrics": {
+        "performance": {
+          "avgFps": 20,
+          "p95FrameMs": 66.8,
+          "framesMeasured": 15
+        }
+      },
+      "trajectorySampleCount": 1995,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "saveScreenshots": true
+    }
+  ]
+}

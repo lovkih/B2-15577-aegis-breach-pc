@@ -1,0 +1,300 @@
+{
+  "generatedAt": "2026-12-29T07:21:51.827Z",
+  "allPassed": true,
+  "checks": [
+    {
+      "name": "10-seed skilled win rate in [60%, 85%]",
+      "pass": true,
+      "actual": "70.0% (7/10)"
+    },
+    {
+      "name": "20-seed skilled win rate in [60%, 85%]",
+      "pass": true,
+      "actual": "70.0% (14/20)"
+    },
+    {
+      "name": "Standstill baseline win rate === 0%",
+      "pass": true,
+      "actual": "0.0%"
+    },
+    {
+      "name": "Stationary-fire baseline win rate === 0%",
+      "pass": true,
+      "actual": "0.0%"
+    },
+    {
+      "name": "No-roll baseline win rate <= 20% (rolls matter)",
+      "pass": true,
+      "actual": "20.0% (2/10)"
+    }
+  ],
+  "summary": {
+    "skilled10": {
+      "profile": "skilled",
+      "count": 10,
+      "wins": 7,
+      "winRate": 0.7,
+      "avgWinSec": 53,
+      "medianWinSec": 50.8,
+      "sector1Deaths": 0
+    },
+    "skilled20": {
+      "profile": "skilled",
+      "count": 20,
+      "wins": 14,
+      "winRate": 0.7,
+      "avgWinSec": 52.9,
+      "medianWinSec": 52.2,
+      "sector1Deaths": 0
+    },
+    "standstill10": {
+      "profile": "standstill",
+      "count": 10,
+      "wins": 0,
+      "winRate": 0,
+      "avgWinSec": 0,
+      "medianWinSec": 0,
+      "sector1Deaths": 10
+    },
+    "stationary10": {
+      "profile": "stationary_fire",
+      "count": 10,
+      "wins": 0,
+      "winRate": 0,
+      "avgWinSec": 0,
+      "medianWinSec": 0,
+      "sector1Deaths": 10
+    },
+    "noRoll10": {
+      "profile": "no_roll",
+      "count": 10,
+      "wins": 2,
+      "winRate": 0.2,
+      "avgWinSec": 56.5,
+      "medianWinSec": 60.6,
+      "sector1Deaths": 0
+    }
+  },
+  "skilled20Rows": [
+    {
+      "seed": 202701,
+      "mode": "victory",
+      "elapsedSec": 57.9,
+      "sector": 3,
+      "kills": 24,
+      "hp": 40,
+      "bossPhase2": true,
+      "barrels": 6,
+      "chains": 1
+    },
+    {
+      "seed": 202702,
+      "mode": "victory",
+      "elapsedSec": 50.8,
+      "sector": 3,
+      "kills": 24,
+      "hp": 24,
+      "bossPhase2": true,
+      "barrels": 6,
+      "chains": 1
+    },
+    {
+      "seed": 202703,
+      "mode": "victory",
+      "elapsedSec": 63.1,
+      "sector": 3,
+      "kills": 24,
+      "hp": 30,
+      "bossPhase2": true,
+      "barrels": 6,
+      "chains": 1
+    },
+    {
+      "seed": 202704,
+      "mode": "victory",
+      "elapsedSec": 51.5,
+      "sector": 3,
+      "kills": 24,
+      "hp": 46,
+      "bossPhase2": true,
+      "barrels": 5,
+      "chains": 1
+    },
+    {
+      "seed": 202705,
+      "mode": "victory",
+      "elapsedSec": 48.2,
+      "sector": 3,
+      "kills": 24,
+      "hp": 68,
+      "bossPhase2": true,
+      "barrels": 6,
+      "chains": 1
+    },
+    {
+      "seed": 202706,
+      "mode": "victory",
+      "elapsedSec": 50.2,
+      "sector": 3,
+      "kills": 24,
+      "hp": 68,
+      "bossPhase2": true,
+      "barrels": 6,
+      "chains": 1
+    },
+    {
+      "seed": 202707,
+      "mode": "gameover",
+      "elapsedSec": 19.6,
+      "sector": 2,
+      "kills": 13,
+      "hp": 0,
+      "bossPhase2": false,
+      "barrels": 6,
+      "chains": 1
+    },
+    {
+      "seed": 202708,
+      "mode": "victory",
+      "elapsedSec": 49.2,
+      "sector": 3,
+      "kills": 24,
+      "hp": 40,
+      "bossPhase2": true,
+      "barrels": 6,
+      "chains": 1
+    },
+    {
+      "seed": 202709,
+      "mode": "gameover",
+      "elapsedSec": 47.7,
+      "sector": 3,
+      "kills": 22,
+      "hp": 0,
+      "bossPhase2": true,
+      "barrels": 6,
+      "chains": 1
+    },
+    {
+      "seed": 202710,
+      "mode": "gameover",
+      "elapsedSec": 42.2,
+      "sector": 3,
+      "kills": 21,
+      "hp": 0,
+      "bossPhase2": true,
+      "barrels": 6,
+      "chains": 1
+    },
+    {
+      "seed": 202711,
+      "mode": "victory",
+      "elapsedSec": 53.6,
+      "sector": 3,
+      "kills": 23,
+      "hp": 18,
+      "bossPhase2": true,
+      "barrels": 6,
+      "chains": 1
+    },
+    {
+      "seed": 202712,
+      "mode": "gameover",
+      "elapsedSec": 45.1,
+      "sector": 3,
+      "kills": 21,
+      "hp": 0,
+      "bossPhase2": true,
+      "barrels": 6,
+      "chains": 1
+    },
+    {
+      "seed": 202713,
+      "mode": "gameover",
+      "elapsedSec": 41.1,
+      "sector": 3,
+      "kills": 21,
+      "hp": 0,
+      "bossPhase2": true,
+      "barrels": 6,
+      "chains": 1
+    },
+    {
+      "seed": 202714,
+      "mode": "victory",
+      "elapsedSec": 56.9,
+      "sector": 3,
+      "kills": 24,
+      "hp": 10,
+      "bossPhase2": true,
+      "barrels": 6,
+      "chains": 1
+    },
+    {
+      "seed": 202715,
+      "mode": "victory",
+      "elapsedSec": 52.2,
+      "sector": 3,
+      "kills": 24,
+      "hp": 48,
+      "bossPhase2": true,
+      "barrels": 6,
+      "chains": 1
+    },
+    {
+      "seed": 202716,
+      "mode": "victory",
+      "elapsedSec": 52,
+      "sector": 3,
+      "kills": 24,
+      "hp": 84,
+      "bossPhase2": true,
+      "barrels": 6,
+      "chains": 1
+    },
+    {
+      "seed": 202717,
+      "mode": "victory",
+      "elapsedSec": 54.4,
+      "sector": 3,
+      "kills": 24,
+      "hp": 60,
+      "bossPhase2": true,
+      "barrels": 6,
+      "chains": 1
+    },
+    {
+      "seed": 202718,
+      "mode": "victory",
+      "elapsedSec": 59.6,
+      "sector": 3,
+      "kills": 24,
+      "hp": 60,
+      "bossPhase2": true,
+      "barrels": 6,
+      "chains": 1
+    },
+    {
+      "seed": 202719,
+      "mode": "gameover",
+      "elapsedSec": 42.5,
+      "sector": 3,
+      "kills": 23,
+      "hp": 0,
+      "bossPhase2": true,
+      "barrels": 6,
+      "chains": 1
+    },
+    {
+      "seed": 202720,
+      "mode": "victory",
+      "elapsedSec": 41.3,
+      "sector": 3,
+      "kills": 24,
+      "hp": 100,
+      "bossPhase2": true,
+      "barrels": 6,
+      "chains": 1
+    }
+  ]
+}

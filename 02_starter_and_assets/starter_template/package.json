@@ -1,0 +1,23 @@
+{
+  "name": "aegis-breach-starter",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20.11.0 <21.0.0 || >=22.0.0"
+  },
+  "scripts": {
+    "dev": "vite",
+    "typecheck": "tsc --noEmit",
+    "build": "vite build",
+    "preview": "vite preview --port 4174 --strictPort",
+    "test:anti-shell": "node test/anti_shell.test.mjs"
+  },
+  "dependencies": {
+    "playcanvas": "^2.5.4"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.3",
+    "vite": "^6.0.11"
+  }
+}

@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Aegis Breach — PlayCanvas Hard Tactical Shooter</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230d1218'/%3E%3Cpath d='M16 4 L27 11 L23 26 L9 26 L5 11 Z' fill='none' stroke='%23f59e0b' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='4.5' fill='%2310b981'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body>
+    <canvas id="game-canvas" aria-label="Aegis Breach 3D Battlefield"></canvas>
+
+    <!-- Floating enemy/cover world health bars -->
+    <div id="world-bars" aria-hidden="true"></div>
+
+    <!-- Damage vignette flash -->
+    <div id="hit-vignette" aria-hidden="true"></div>
+
+    <!-- Loading / WebGL Error fallback overlay -->
+    <div id="overlay-loading" class="overlay-card" role="status">
+      <div class="card-panel">
+        <div class="badge-tag">PLAYCANVAS WEBGL ENGINE</div>
+        <h2 id="loading-title">INITIALIZING TACTICAL ARENA...</h2>
+        <p id="loading-msg">正在构建 3D 工业要塞与确定性战斗核心</p>
+      </div>
+    </div>
+
+    <!-- Top-Left & Top-Right Tactical HUD -->
+    <div id="hud-root" class="hud-hidden">
+      <div id="hud-top-left" class="hud-panel">
+        <div class="hud-row">
+          <span class="hud-label">ARMOR HP</span>
+          <span id="hud-hp" class="hud-val">100 / 100</span>
+          <span id="hud-critical" class="crit-badge hidden">[危急 CRITICAL]</span>
+        </div>
+        <div class="bar-track"><div id="bar-hp" class="bar-fill bar-hp"></div></div>
+
+        <div class="hud-row hud-row-tight">
+          <span class="hud-label">STAMINA (ROLL)</span>
+          <span id="hud-stamina" class="hud-val">100</span>
+        </div>
+        <div class="bar-track bar-track-sm"><div id="bar-stamina" class="bar-fill bar-stamina"></div></div>
+
+        <div class="hud-row hud-row-tight">
+          <span class="hud-label" id="hud-resource-label">MAGAZINE</span>
+          <span id="hud-ammo" class="hud-val">24 / 24</span>
+        </div>
+        <div class="bar-track bar-track-sm"><div id="bar-resource" class="bar-fill bar-ammo"></div></div>
+      </div>
+
+      <!-- Top-Center Boss Health Bar (visible in Sector 3) -->
+      <div id="hud-boss-bar" class="hud-panel hidden">
+        <div class="boss-header">
+          <span id="boss-name">WARDEN-IX 指挥机甲</span>
+          <span id="boss-phase-tag" class="phase-tag">PHASE 1</span>
+        </div>
+        <div class="bar-track bar-track-boss"><div id="bar-boss" class="bar-fill bar-boss-p1"></div></div>
+      </div>
+
+      <!-- Top-Right Sector / Score / Utility -->
+      <div id="hud-top-right" class="hud-panel">
+        <div class="hud-row">
+          <span id="hud-sector" class="sector-title">SECTOR 1 / 3</span>
+          <div class="hud-actions">
+            <button id="btn-mute" type="button" class="mini-btn" aria-label="Toggle Mute Audio">SFX ON</button>
+            <button id="btn-pause" type="button" class="mini-btn" aria-label="Pause Game">PAUSE</button>
+          </div>
+        </div>
+        <div class="hud-metrics">
+          <div><span class="metric-k">SCORE</span> <strong id="hud-score">0</strong></div>
+          <div><span class="metric-k">COMBO</span> <strong id="hud-combo">1.00x</strong></div>
+          <div><span class="metric-k">HOSTILES</span> <strong id="hud-hostiles">0</strong></div>
+        </div>
+        <div class="bar-track bar-track-xs"><div id="bar-combo" class="bar-fill bar-combo"></div></div>
+      </div>
+
+      <!-- Bottom-Center Weapon Selector -->
+      <div id="weapon-bar" class="weapon-bar" role="group" aria-label="Weapon Selection">
+        <button id="btn-w-carbine" data-weapon="carbine" type="button" class="weapon-btn active" aria-label="Select MK-IV Kinetic Carbine (Key 1)">
+          <span class="w-key">1</span>
+          <span class="w-name">CARBINE</span>
+          <span class="w-sub">24发弹匣</span>
+        </button>
+        <button id="btn-w-plasma" data-weapon="plasma" type="button" class="weapon-btn" aria-label="Select HELIOS Plasma Cannon (Key 2)">
+          <span class="w-key">2</span>
+          <span class="w-name">PLASMA</span>
+          <span class="w-sub">过热溅射</span>
+        </button>
+        <button id="btn-w-railgun" data-weapon="railgun" type="button" class="weapon-btn" aria-label="Select LANCE Breach Railgun (Key 3)">
+          <span class="w-key">3</span>
+          <span class="w-name">RAILGUN</span>
+          <span class="w-sub">破甲穿透</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Title Overlay -->
+    <div id="overlay-title" class="overlay-card">
+      <div class="card-panel card-panel-wide">
+        <div class="badge-tag">HARD DIFFICULTY // PLAYCANVAS 3D TACTICAL SHOOTER</div>
+        <h1>AEGIS BREACH</h1>
+        <p class="subtitle">重装机甲战术清剿 — 可破坏护盾墙 · 4.5u 燃料罐连锁引爆 · 4 类协同敌军 · 双阶段 Boss</p>
+        <div class="controls-grid">
+          <div><strong>WASD</strong> 8 向战术移动</div>
+          <div><strong>鼠标左键</strong> 实时射线瞄准射击</div>
+          <div><strong>1/2/3 或 Q/E</strong> 切换三类武器</div>
+          <div><strong>R</strong> 换弹 / 结算重开</div>
+          <div><strong>Space / Shift</strong> 耐力翻滚 (0.26s 无敌)</div>
+          <div><strong>P / Esc</strong> 战术暂停</div>
+        </div>
+        <button id="btn-start" type="button" class="primary-btn" aria-label="Deploy Into Sector 1">DEPLOY // 开始清剿</button>
+      </div>
+    </div>
+
+    <!-- Pause Overlay -->
+    <div id="overlay-pause" class="overlay-card hidden">
+      <div class="card-panel">
+        <div class="badge-tag">SIMULATION PAUSED</div>
+        <h2>战术暂停</h2>
+        <p>仿真时钟与弹道已冻结，按 P / Esc 或点击下方继续。</p>
+        <div class="btn-row">
+          <button id="btn-resume" type="button" class="primary-btn" aria-label="Resume Mission">RESUME // 继续战斗</button>
+          <button id="btn-pause-restart" type="button" class="secondary-btn" aria-label="Restart Mission From Pause">RESTART // 重开</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Result Overlay (Victory / Gameover) -->
+    <div id="overlay-result" class="overlay-card hidden">
+      <div class="card-panel card-panel-wide">
+        <div id="result-badge" class="badge-tag">MISSION REPORT</div>
+        <h2 id="result-title">MISSION COMPLETE</h2>
+        <p id="result-desc" class="subtitle"></p>
+        <div id="result-stats" class="stats-grid"></div>
+        <button id="btn-restart" type="button" class="primary-btn" aria-label="Restart New Run (Key R)">REDEPLOY [R] // 重新部署</button>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
